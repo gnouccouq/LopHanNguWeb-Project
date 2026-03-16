@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản trị An Toàn - ivyEnglish</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://ivyenglish.io.vn/admin.html" />
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="https://ivyenglish.io.vn/images/favicon.png" sizes="any">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-color: #5b8cff;
+            --dark-bg: #2c3e50;
+            --light-bg: #f0f4f8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark-bg);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 900;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-menu {
+            flex-grow: 1;
+            padding-top: 20px;
+        }
+
+        .menu-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            color: #bdc3c7;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        .menu-item.active {
+            background: #34495e;
+            color: white;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 40px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .table-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 20px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.9em; }
+        th { background: var(--primary-color); color: white; border: none; }
+        
+        .btn-edit { background: #f39c12; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-right: 5px; }
+        .btn-delete { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .btn-save { background: #2ECC71; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }
+        
+        .post-form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; box-sizing: border-box;
+        }
+
+        .post-list-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+            width: 100%;
+            overflow-x: auto;
+        }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #f8f9fa; color: #555; }
+        .btn-action { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; color: white; margin-right: 5px; }
+        .btn-edit { background: #f1c40f; }
+        .btn-delete { background: #e74c3c; }
+        .modal-edit { display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-edit-content { background: white; margin: 5% auto; padding: 20px; width: 80%; max-width: 700px; border-radius: 10px; }
+
+        #editor-container {
+            height: 400px;
+            background: white;
+            border-radius: 0 0 8px 8px;
+        }
+        .ql-toolbar {
+            border-radius: 8px 8px 0 0;
+            background: #f8f9fa;
+        }
+
+        .edit-modal { display: none; position: fixed; z-index: 10002; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 15px; width: 95%; max-width: 500px; position: relative; }
+        .close-modal { position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; color: #aaa; }
+    </style>
+</head>
+<body>
+    <script>
+        const pin = prompt("Mã truy cập quản trị:");
+        if (pin !== "2025") { window.location.href = "index.html"; }
+    </script>
+
+    <div class="sidebar">
+        <div class="sidebar-header"><img src="images/logo.png" alt="ivyEnglish Logo" class="header-logo-img">ADMINISTRATOR</div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" onclick="switchTab('tab-students', this)">
+                <span>Quản lý đơn đăng ký</span>
+            </div>
+            <div class="menu-item" onclick="switchTab('tab-posts', this)">
+                <span>Quản lý bài viết</span>
+            </div>
+            <div class="menu-item" onclick="switchTab('tab-QuizResults', this)">
+                <span>Quản lý kết quả test</span>
+            </div>
+            <div class="menu-item" onclick="switchTab('tab-schedule', this)">
+                <span>Quản lý lịch học</span>
+            </div>
+            <div class="menu-item" onclick="switchTab('tab-maintenance', this)">
+                <span>Cài đặt bảo trì</span>
+            </div>
+        </div>
+        <a href="index.html" class="menu-item" style="margin-bottom: 20px; color: #e74c3c;">
+            <span>Thoát hệ thống</span>
+        </a>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="tab-students" class="tab-content active">
+            <div style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                <h2 style="margin:0;">Quản lý đơn đăng ký</h2>
+                <div style="display: flex; gap: 10px; flex-grow: 1; justify-content: flex-end;">
+                    <div style="position: relative;">
+                        <input type="text" id="searchInput" placeholder="Tìm tên hoặc SĐT học viên..." 
+                            style="padding: 16px 15px; border-radius: 20px; border: 1px solid #ccc; width: 300px; outline: none;">
+                    </div>
+                    <button onclick="loadData()" style="padding: 10px 20px; border-radius: 20px; cursor: pointer; border: none; background: #95a5a6; color: white;">Làm mới</button>
+                </div>
+            </div>
+
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px;">
+                <div style="background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #5b8cff;">
+                    <h4 style="color: #888; font-size: 0.8em; margin-bottom: 5px;">TỔNG HỌC VIÊN</h4>
+                    <p id="stat-total" style="font-size: 1.6em; font-weight: 900; color: #5b8cff; margin: 0;">0</p>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #f39c12;">
+                    <h4 style="color: #888; font-size: 0.8em; margin-bottom: 5px;">HỌC OFFLINE</h4>
+                    <p id="stat-offline" style="font-size: 1.6em; font-weight: 900; color: #f39c12; margin: 0;">0</p>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #2ECC71;">
+                    <h4 style="color: #888; font-size: 0.8em; margin-bottom: 5px;">HỌC ONLINE</h4>
+                    <p id="stat-online" style="font-size: 1.6em; font-weight: 900; color: #2ECC71; margin: 0;">0</p>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #e74c3c;">
+                    <h4 style="color: #888; font-size: 0.8em; margin-bottom: 5px;">HỌC 1-1</h4>
+                    <p id="stat-solo" style="font-size: 1.6em; font-weight: 900; color: #e74c3c; margin: 0;">0</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Thời Gian</th>
+                            <th>Họ & Tên</th>
+                            <th>SĐT</th>
+                            <th>Email</th>
+                            <th>Khóa Học Quan Tâm</th>
+                            <th>Hình Thức Học</th> 
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-data">
+                        <tr><td colspan="8">Đang tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-posts" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Quản lý bài viết</h2>
+            <div class="post-form-container">
+                <form id="postForm">
+                    <div class="form-group">
+                        <label>Tiêu đề bài viết</label>
+                        <input type="text" id="postTitle" placeholder="Nhập tiêu đề..." required>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Danh mục</label>
+                            <select id="postCategory">
+                                <option value="Tuyển Sinh">Tuyển Sinh</option>
+                                <option value="Kinh nghiệm học tập">Kinh nghiệm học tập</option>
+                                <option value="Tài liệu">Tài liệu miễn phí</option>
+                                <option value="Tin tức - Sự kiện">Tin tức - Sự kiện</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Link ảnh bìa (Thumbnail)</label>
+                            <input type="text" id="postImage" placeholder="Dán link ảnh hoặc để trống...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nội dung chi tiết (Chèn được ảnh từ máy hoặc web)</label>
+                        <div id="editor-container"></div>
+                    </div>
+
+                    <button type="submit" class="btn-save" style="background: var(--primary-color); height: 50px;">XUẤT BẢN BÀI VIẾT</button>
+                </form>
+            </div>
+
+            <div class="post-list-section">
+                <h3 style="margin-bottom: 15px; color: var(--dark-bg);">Danh sách bài viết hiện có</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Chuyên mục</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-post-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-QuizResults" class="tab-content">
+            <div class="section-header">
+                <h2>Danh sách Học viên Test Trình độ</h2>
+                <button class="btn-primary" onclick="loadQuizResults()"><i class="fas fa-sync"></i> Làm mới</button>
+            </div>
+            <div class="table-container" style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;" id="quiz-table">
+                    <thead>
+                        <tr style="background: #f8fafc; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">Thời gian</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">Học viên</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">SĐT</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">Điểm</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">Trình độ</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #eee;">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quiz-list-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-schedule" class="tab-content">
+            <h3 id="formTitle">Thêm Lịch Học Mới</h3>
+            <input type="hidden" id="editId">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <select id="schThu" class="form-control">
+                    <option>Thứ 2</option><option>Thứ 3</option><option>Thứ 4</option>
+                    <option>Thứ 5</option><option>Thứ 6</option><option>Thứ 7</option><option>Chủ nhật</option>
+                </select>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                    <div class="input-group">
+                        <label style="font-size: 12px; color: #666;">Giờ bắt đầu:</label>
+                        <input type="time" id="schGioBatDau" class="form-control">
+                    </div>
+                    <div class="input-group">
+                        <label style="font-size: 12px; color: #666;">Giờ kết thúc:</label>
+                        <input type="time" id="schGioKetThuc" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <input type="text" id="schNoiDung" placeholder="Nội dung khóa học" class="form-control" style="margin-bottom: 10px; width: 100%;">
+            <select id="schTrangThai" class="form-control" style="margin-bottom: 10px; width: 100%;">
+                <option value="Trong">Còn trống</option>
+                <option value="Full">Đã đầy</option>
+            </select>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div class="input-group">
+                    <label style="font-size: 12px; color: #666;">Ngày khai giảng cụ thể:</label>
+                    <input type="date" id="schNgayKhaiGiang" class="form-control">
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: #666;">Tình trạng lớp:</label>
+                    <select id="schTinhTrang" class="form-control">
+                        <option value="Sắp khai giảng">Sắp khai giảng</option>
+                        <option value="Đang học">Đang học</option>
+                        <option value="Liên hệ">Liên hệ để biết lịch</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="btnSave" onclick="saveSchedule()" class="btn-save" style="flex: 2;">Lưu Lịch Học</button>
+                <button id="btnCancel" onclick="resetForm()" class="btn-action" style="flex: 1; display: none; background: #6c757d;">Hủy</button>
+            </div>
+
+            <hr style="margin: 25px 0;">
+            <h3>Danh Sách Lịch (Sheet: LichHoc)</h3>
+            <div id="adminScheduleList">Đang tải...</div>
+        </div>
+
+        <div id="tab-maintenance" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Cài đặt bảo trì hệ thống</h2>
+            <div class="post-form-container">
+                <div class="form-group">
+                    <label>Trạng thái bảo trì</label>
+                    <select id="maintenanceStatus">
+                        <option value="OFF">TẮT - Hoạt động bình thường</option>
+                        <option value="ON">BẬT - Đang bảo trì</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Thời gian kết thúc dự kiến (Bảng chọn)</label>
+                    <input type="datetime-local" id="maintenanceTime" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+
+                <button class="btn-save" onclick="updateMaintenanceStatus()" style="background: #e74c3c;">CẬP NHẬT TRẠNG THÁI</button>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; color: #856404;">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Lưu ý: Khi bật "ON", người dùng vào trang chủ sẽ bị chuyển hướng sang trang bảo trì cho đến hết thời gian đã chọn.
+            </div>
+        </div>
+
+    </div>
+
+        <div id="editModalPost" class="modal-edit">
+            <div class="modal-edit-content">
+                <h3>Chỉnh sửa bài viết</h3>
+                <input type="hidden" id="edit-old-title">
+                <input type="text" id="edit-title" placeholder="Tiêu đề" style="width:100%; margin:10px 0; padding:8px;">
+                <input type="text" id="edit-image" placeholder="Link ảnh" style="width:100%; margin:10px 0; padding:8px;">
+                <div id="editor-edit-container" style="height: 300px; margin-bottom: 50px;"></div>
+                <div style="text-align: right;">
+                    <button onclick="saveEditPost()" class="btn-action" style="background:#2ecc71; padding:10px 20px;">CẬP NHẬT</button>
+                    <button onclick="closeEditModal()" class="btn-action" style="background:#95a5a6; padding:10px 20px;">HỦY</button>
+                </div>
+            </div>
+        </div>
+
+    <div id="editModal" class="edit-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>Chỉnh sửa thông tin</h3>
+            <form id="editForm">
+                <input type="hidden" id="currentRowIndex">
+                <div class="form-group">
+                    <label>Họ & Tên</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label>Số Điện Thoại</label>
+                    <input type="text" id="editPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail">
+                </div>
+                <div class="form-group">
+                    <label>Khóa Học</label>
+                    <select id="editCourse">
+                        <option value="Khóa A1 (Beginner - Căn bản)">Khóa A1 (Beginner - Căn bản)</option>
+                        <option value="Khóa A2 (Elementary - Sơ cấp)">Khóa A2 (Elementary - Sơ cấp)</option>
+                        <option value="Khóa B1 (Intermediate - Trung cấp)">Khóa B1 (Intermediate - Trung cấp)</option>
+                        <option value="Khóa B2 (Upper-Intermediate - Trung-Cao cấp)">Khóa B2 (Upper-Intermediate - Trung-Cao cấp)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hình Thức Học</label>
+                    <select id="editMode">
+                        <option value="Học ONLINE">Học ONLINE</option>
+                        <option value="Học OFFLINE">Học OFFLINE</option>
+                        <option value="Học 1-1">Học 1-1</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-save">CẬP NHẬT</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quizDetailModal" class="edit-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeQuizModal()">&times;</span>
+            <h3 style="border-bottom: 2px solid #5b8cff; padding-bottom: 10px;">Chi Tiết Bài Làm</h3>
+            <div id="quizDetailContent" style="margin-top: 20px; line-height: 1.6;">
+                </div>
+            <button onclick="closeQuizModal()" class="btn-save" style="background: #95a5a6; margin-top: 20px;">ĐÓNG</button>
+        </div>
+    </div>
+
+    <script>
+        const quill = new Quill('#editor-container', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    ['link', 'image'], 
+                    ['clean']
+                ]
+            }
+        });
+
+        quill.getModule('toolbar').addHandler('image', () => {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*'); // Chỉ nhận file ảnh
+            input.click();
+
+            input.onchange = async () => {
+                const file = input.files[0];
+                
+                if (file.size > 200 * 1024) { 
+                    alert("Ảnh này quá nặng! Vui lòng nén ảnh dưới 100KB hoặc dán link ảnh từ web khác để không bị lỗi đăng bài.");
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const range = quill.getSelection();
+                    quill.insertEmbed(range.index, 'image', reader.result);
+                };
+                reader.readAsDataURL(file);
+            };
+        });
+
+        const API_URL = "https://sheetdb.io/api/v1/3abfyh1liwt97";
+        let currentData = [];
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+            if (tabId === 'tab-QuizResults') {
+                loadQuizResults();
+            }
+        }
+
+        async function loadData() {
+            const tbody = document.getElementById('student-data');
+            tbody.innerHTML = "<tr><td colspan='8'>Đang kết nối đến máy chủ...</td></tr>";
+            try {
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error("Không thể kết nối API");
+                currentData = await res.json();
+                document.getElementById('searchInput').value = "";
+                renderData(); 
+                updateStats();
+            } catch (e) { 
+                console.error(e);
+                tbody.innerHTML = `<tr><td colspan='8' style="color:red;">Lỗi: ${e.message}</td></tr>`; 
+            }
+        }
+
+        function renderData(filter = "") {
+            const tbody = document.getElementById('student-data');
+            tbody.innerHTML = "";
+            const filteredData = currentData.filter(item => {
+                const name = (item["Họ & Tên"] || "").toLowerCase();
+                const phone = (item["Số Điện Thoại"] || "").toString();
+                return name.includes(filter) || phone.includes(filter);
+            });
+            if (filteredData.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='8'>Không tìm thấy dữ liệu.</td></tr>";
+                return;
+            }
+            filteredData.forEach((item) => {
+                const originalIndex = currentData.indexOf(item);
+                const phoneDisplay = item["Số Điện Thoại"] ? item["Số Điện Thoại"].toString().replace(/'/g, "") : "";
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item["ID"] || (originalIndex + 1)}</td>
+                        <td>${item["Thời Gian"] || '---'}</td>
+                        <td><strong>${item["Họ & Tên"]}</strong></td>
+                        <td><a href="https://zalo.me/${phoneDisplay}" target="_blank">${phoneDisplay}</a></td>
+                        <td>${item["Email"] || ''}</td>
+                        <td>${item["Khóa Học Quan Tâm"]}</td>
+                        <td>${item["Hình Thức Học"] || '---'}</td>
+                        <td>
+                            <button class="btn-edit" onclick="openEditModal(${originalIndex})">Sửa</button>
+                            <button class="btn-delete" onclick="safeDelete('${item["ID"]}', ${originalIndex + 1})">Xoá</button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function updateStats() {
+            if (!currentData.length) return;
+            document.getElementById('stat-total').innerText = currentData.length;
+            document.getElementById('stat-online').innerText = currentData.filter(i => (i["Hình Thức Học"]||"").toUpperCase().includes("ONLINE")).length;
+            document.getElementById('stat-offline').innerText = currentData.filter(i => (i["Hình Thức Học"]||"").toUpperCase().includes("OFFLINE")).length;
+            document.getElementById('stat-solo').innerText = currentData.filter(i => (i["Hình Thức Học"]||"").toUpperCase().includes("1-1")).length;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderData(e.target.value.toLowerCase());
+        });
+
+        function openEditModal(index) {
+            const student = currentData[index];
+            document.getElementById('currentRowIndex').value = index;
+            document.getElementById('editName').value = student["Họ & Tên"];
+            document.getElementById('editPhone').value = (student["Số Điện Thoại"] || "").toString().replace(/'/g, "");
+            document.getElementById('editEmail').value = student["Email"] || "";
+            document.getElementById('editCourse').value = student["Khóa Học Quan Tâm"] || student["Khóa Học"];
+            document.getElementById('editMode').value = student["Hình Thức Học"];
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        async function safeDelete(id, rowIndex) {
+            if (!confirm("Bạn có chắc chắn muốn xóa học viên này?")) return;
+            try {
+                const res = await fetch(`${API_URL}/ID/${id}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    alert("Đã xóa học viên thành công!");
+                    loadData();
+                } else {
+                    alert("Lỗi khi xóa dữ liệu từ máy chủ.");
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Không thể kết nối để xóa.");
+            }
+        }
+
+        function closeModal() { document.getElementById('editModal').style.display = 'none'; }
+
+        document.getElementById('editForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const index = document.getElementById('currentRowIndex').value;
+            const studentId = currentData[index]["ID"];
+
+            const updatedData = {
+                "Họ & Tên": document.getElementById('editName').value,
+                "Số Điện Thoại": document.getElementById('editPhone').value,
+                "Email": document.getElementById('editEmail').value,
+                "Khóa Học Quan Tâm": document.getElementById('editCourse').value,
+                "Hình Thức Học": document.getElementById('editMode').value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/ID/${studentId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: updatedData })
+                });
+                if (res.ok) {
+                    alert("Cập nhật thông tin thành công!");
+                    closeModal();
+                    loadData();
+                }
+            } catch (e) {
+                alert("Lỗi khi cập nhật!");
+            }
+        });
+
+        document.getElementById('postForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "ĐANG ĐĂNG...";
+            btn.disabled = true;
+
+            const postData = {
+                title: document.getElementById('postTitle').value,
+                category: document.getElementById('postCategory').value,
+                image: document.getElementById('postImage').value,
+                content: quill.root.innerHTML,
+                time: new Date().toLocaleString('vi-VN'),
+            };
+
+            try {
+                const response = await fetch("https://sheetdb.io/api/v1/3abfyh1liwt97?sheet=Posts", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: [postData] })
+                });
+
+                if (response.ok) {
+                    alert("Đăng bài thành công!");
+                    this.reset();
+                    quill.setContents([]);
+                    loadAdminPosts();
+                }else {
+                    alert("Lỗi từ server SheetDB!");
+                }
+            } catch (error) {
+                console.error("Lỗi kết nối:", error);
+                alert("Có lỗi xảy ra khi kết nối!");
+            } finally {
+                btn.innerText = "XUẤT BẢN BÀI VIẾT";
+                btn.disabled = false;
+            }
+        });
+        loadData();
+
+        const quillEdit = new Quill('#editor-edit-container', { theme: 'snow' });
+
+        async function loadAdminPosts() {
+            try {
+                const res = await fetch("https://script.google.com/macros/s/AKfycby4hbtnsT1hpHRDaQ2QEaydOSmVHy7Jle8gGZySh6tOs4R3zHo9uGitcCk4jpfhZuLD/exec?sheet=Posts");
+                const data = await res.json();
+                const container = document.getElementById('admin-post-list');
+                container.innerHTML = data.reverse().map(p => `
+                    <tr>
+                        <td>${p.title}</td>
+                        <td>${p.category}</td>
+                        <td>
+                            <button onclick="openEditPost('${encodeURIComponent(JSON.stringify(p))}')" class="btn-action btn-edit">Sửa</button>
+                            <button onclick="deletePost('${encodeURIComponent(p.title)}')" class="btn-action btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) { console.error("Lỗi tải danh sách:", e); }
+        }
+
+        function openEditPost(encodedData) {
+            const post = JSON.parse(decodeURIComponent(encodedData));
+            document.getElementById('edit-old-title').value = post.title;
+            document.getElementById('edit-title').value = post.title;
+            document.getElementById('edit-image').value = post.image;
+            quillEdit.root.innerHTML = post.content;
+            document.getElementById('editModalPost').style.display = 'block';
+        }
+
+        function closeEditModal() { document.getElementById('editModalPost').style.display = 'none'; }
+
+        async function saveEditPost() {
+            const oldTitle = document.getElementById('edit-old-title').value;
+            const updateData = {
+                title: document.getElementById('edit-title').value,
+                image: document.getElementById('edit-image').value,
+                content: quillEdit.root.innerHTML,
+            };
+
+            try {
+                const res = await fetch(`https://sheetdb.io/api/v1/3abfyh1liwt97/title/${encodeURIComponent(oldTitle)}?sheet=Posts`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: updateData })
+                });
+                if(res.ok) {
+                    alert("Đã cập nhật bài viết!");
+                    location.reload();
+                }else {
+                    const errorText = await res.text();
+                    console.error("Lỗi từ server:", errorText);
+                    alert("Lỗi server: " + errorText);
+                }
+            } catch (e) { alert("Lỗi cập nhật!"); }
+        }
+
+        async function deletePost(title) {
+            if(!confirm("Bạn có chắc chắn muốn xóa bài viết này?")) return;
+            try {
+                const res = await fetch(`https://sheetdb.io/api/v1/3abfyh1liwt97/title/${title}?sheet=Posts`, {
+                    method: 'DELETE'
+                });
+                if(res.ok) {
+                    alert("Đã xóa xong!");
+                    loadAdminPosts();
+                }
+            } catch (e) { alert("Lỗi xóa bài!"); }
+        }
+        loadAdminPosts();
+
+        async function loadQuizResults() {
+            const tbody = document.getElementById('quiz-list-body');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Đang tải dữ liệu...</td></tr>';
+            
+            try {
+                const res = await fetch("https://script.google.com/macros/s/AKfycby4hbtnsT1hpHRDaQ2QEaydOSmVHy7Jle8gGZySh6tOs4R3zHo9uGitcCk4jpfhZuLD/exec?sheet=QuizResults");
+                const data = await res.json();
+
+                window.allQuizData = data.reverse();
+                
+                tbody.innerHTML = '';
+                window.allQuizData.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    const detailData = encodeURIComponent(JSON.stringify(item));
+                    row.innerHTML = `
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">${item.ThoiGian || ''}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold;">${item.HoTen || ''}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">${item.Sdt || ''}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;"><span style="color:red; font-weight:bold;">${item.DiemSo || 0}</span></td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">${item.TrinhDo || ''}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                            <button onclick="openQuizModal(${index})" 
+                                style="padding: 6px 12px; cursor:pointer; background:#5b8cff; color:white; border:none; border-radius:4px;">
+                                <i class="fas fa-eye"></i> Xem chi tiết
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red;">Lỗi tải dữ liệu!</td></tr>';
+            }
+        }
+
+        function openQuizModal(index) {
+            const item = window.allQuizData[index];
+            if (!item) return;
+            const content = document.getElementById('quizDetailContent');
+            const hoTen = item["Họ & Tên"] || item.HoTen || "N/A";
+            const sdt = item["Số Điện Thoại"] || item.Sdt || "N/A";
+            const diem = item["Điểm Số"] || item.DiemSo || "0";
+            const cauSai = item.ChiTietCauSai || item.ChiTietCauSai || "Không có dữ liệu chi tiết";
+            const baiViet = item["Bài Viết"] || item.BaiViet || item["BaiViết"] || "Không có bài viết";
+            const linkGhiAm = item.LinkGhiAm || "";
+            content.innerHTML = `
+                <p><strong>Học viên:</strong> ${hoTen || "N/A"}</p>
+                <p><strong>Số điện thoại:</strong> ${sdt || "N/A"}</p>
+                <p><strong>Kết quả:</strong> <span style="color:red; font-weight:bold;">${diem}</span></p>
+                <hr>
+                <p><strong>Chi tiết bài làm:</strong></p>
+                <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; max-height: 120px; overflow-y: auto; border:1px solid #ddd; white-space: pre-wrap;">
+                    ${cauSai || "Không có dữ liệu"}
+                </div>
+                <p style="margin-top:15px;"><strong>Bài viết (Writing):</strong></p>
+                <div style="background: #fff8e1; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107; white-space: pre-wrap;">
+                    ${baiViet || "Không có bài viết."}
+                </div>
+                <p style="margin-top:15px;"><strong>Phát âm (Audio):</strong></p>
+                ${linkGhiAm ? `
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <audio controls src="${linkGhiAm}" style="flex:1"></audio>
+                        <a href="${linkGhiAm}" download target="_blank" class="btn-action" style="padding:10px; font-size:12px;">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                ` : "Không có file ghi âm."}
+            `;
+            document.getElementById('quizDetailModal').style.display = 'flex';
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizDetailModal').style.display = 'none';
+        }
+
+
+        // 1. Dùng chung 1 biến để dễ quản lý, thay 3abfyh1liwt97 bằng mã chuẩn của bạn nếu có thay đổi
+        const API_ID = "3abfyh1liwt97"; 
+        const SHEET_NAME = "LichHoc";
+        const SHEETDB_URL = `https://sheetdb.io/api/v1/${API_ID}?sheet=${SHEET_NAME}`;
+
+        // Tải danh sách
+        async function loadAdminSchedule() {
+            try {
+                const res = await fetch(SHEETDB_URL);
+                const data = await res.json();
+                let html = '<table style="width:100%; border-collapse: collapse;">';
+                html += '<tr style="background:#f1f5f9;"><th>Thứ</th><th>Giờ</th><th>Nội dung</th><th>Thao tác</th></tr>';
+                
+                data.forEach(item => {
+                    // Chuyển object item thành chuỗi để truyền vào hàm sửa
+                    const itemStr = JSON.stringify(item).replace(/'/g, "&apos;");
+                    html += `
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:10px;">${item.thu}</td>
+                        <td>${item.gio}</td>
+                        <td>${item.noidung}</td>
+                        <td>${item.trangthai}</td>
+                        <td>${item.khaigiang}</td>
+                        <td>${item.tinhtrang}</td>
+                        <td>
+                            <button onclick='prepareEdit(${itemStr})' style="color:blue; cursor:pointer; border:none; background:none; margin-right:10px;"><i class="fas fa-edit"></i> Sửa</button>
+                            <button onclick="deleteSchedule('${item.id}')" style="color:red; cursor:pointer; border:none; background:none;"><i class="fas fa-trash"></i> Xóa</button>
+                        </td>
+                    </tr>`;
+                });
+                html += '</table>';
+                document.getElementById('adminScheduleList').innerHTML = html;
+            } catch (err) { console.error("Lỗi tải danh sách:", err); }
+        }
+
+        // Chuẩn bị sửa
+        function prepareEdit(item) {
+            document.getElementById('formTitle').innerText = "Chỉnh Sửa Lịch Học";
+            document.getElementById('editId').value = item.id;
+            document.getElementById('schThu').value = item.thu;
+            if(item.gio.includes(" - ")) {
+                const parts = item.gio.split(" - ");
+                document.getElementById('schGioBatDau').value = parts[0];
+                document.getElementById('schGioKetThuc').value = parts[1];
+            }
+            document.getElementById('schNoiDung').value = item.noidung;
+            document.getElementById('schTrangThai').value = item.trangthai;
+            document.getElementById('schNgayKhaiGiang').value = item.khaigiang || "";
+            document.getElementById('schTinhTrang').value = item.tinhtrang || "Sắp khai giảng";
+            document.getElementById('btnSave').innerText = "Cập Nhật Ngay";
+            document.getElementById('btnCancel').style.display = "inline-block";
+        }
+
+        // Lưu (Thêm/Sửa)
+        async function saveSchedule() {
+            const id = document.getElementById('editId').value;
+            
+            // Lấy giá trị từ 2 ô chọn giờ
+            const batDau = document.getElementById('schGioBatDau').value;
+            const ketThuc = document.getElementById('schGioKetThuc').value;
+            
+            if(!batDau || !ketThuc) {
+                alert("Vui lòng chọn đầy đủ giờ bắt đầu và kết thúc!");
+                return;
+            }
+
+            const payload = {
+                thu: document.getElementById('schThu').value,
+                gio: `${batDau} - ${ketThuc}`, // Gộp lại thành định dạng HH:mm - HH:mm
+                noidung: document.getElementById('schNoiDung').value || "Lịch trống",
+                trangthai: document.getElementById('schTrangThai').value,
+                khaigiang: document.getElementById('schNgayKhaiGiang').value, 
+                tinhtrang: document.getElementById('schTinhTrang').value
+            };
+
+            try {
+                if (id) {
+                    // SỬA: Phải dùng đúng link API_ID và thêm id vào sau
+                    const res = await fetch(`https://sheetdb.io/api/v1/${API_ID}/id/${id}?sheet=${SHEET_NAME}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data: payload })
+                    });
+                    if(res.ok) alert("Cập nhật thành công!");
+                } else {
+                    // THÊM
+                    payload.id = Date.now().toString();
+                    const res = await fetch(SHEETDB_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data: [payload] })
+                    });
+                    if(res.ok) alert("Thêm mới thành công!");
+                }
+                resetForm();
+                loadAdminSchedule();
+            } catch (err) { alert("Lỗi khi lưu dữ liệu!"); }
+        }
+
+        // Xóa
+        async function deleteSchedule(id) {
+            if(!id || id === "undefined") {
+                alert("Không tìm thấy ID của dòng này để xóa!");
+                return;
+            }
+            if(!confirm("Bạn có chắc muốn xóa lịch này?")) return;
+
+            try {
+                const res = await fetch(`https://sheetdb.io/api/v1/${API_ID}/id/${id}?sheet=${SHEET_NAME}`, {
+                    method: 'DELETE'
+                });
+                if(res.ok) {
+                    alert("Đã xóa xong!");
+                    loadAdminSchedule();
+                }
+            } catch (err) { alert("Lỗi khi xóa!"); }
+        }
+
+        function resetForm() {
+            document.getElementById('formTitle').innerText = "Thêm Lịch Học Mới";
+            document.getElementById('editId').value = "";
+            document.getElementById('schNoiDung').value = "";
+            document.getElementById('schGioBatDau').value = "";
+            document.getElementById('schGioKetThuc').value = "";
+            document.getElementById('schNgayKhaiGiang').value = ""; // Reset ngày
+            document.getElementById('schTinhTrang').value = "Sắp khai giảng"; // Reset dropdown
+            
+            document.getElementById('btnSave').innerText = "Lưu Lịch Học";
+            document.getElementById('btnCancel').style.display = "none";
+        }
+
+        loadAdminSchedule();
+
+        // Cập nhật trạng thái bảo trì
+        // Hàm cập nhật trạng thái bảo trì
+        async function updateMaintenanceStatus() {
+            const status = document.getElementById('maintenanceStatus').value;
+            const untilTime = document.getElementById('maintenanceTime').value;
+
+            if (status === "ON" && !untilTime) {
+                alert("Vui lòng chọn thời gian kết thúc bảo trì!");
+                return;
+            }
+
+            try {
+                // 1. Cập nhật Status (Sheet: Settings, Key: maintenance_status)
+                await fetch(`${API_URL}/key/maintenance_status?sheet=Settings`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "value": status })
+                });
+
+                // 2. Cập nhật Thời gian (Sheet: Settings, Key: maintenance_until)
+                await fetch(`${API_URL}/key/maintenance_until?sheet=Settings`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ "value": untilTime })
+                });
+
+                alert("Đã cập nhật cấu hình bảo trì!");
+            } catch (err) {
+                console.error(err);
+                alert("Lỗi khi kết nối máy chủ!");
+            }
+        }
+
+        // Bổ sung: Tự động load cấu hình hiện tại khi vào tab
+        async function loadMaintenanceSettings() {
+            try {
+                const res = await fetch(`${API_URL}?sheet=Settings`);
+                const data = await res.json();
+                
+                const status = data.find(item => item.key === 'maintenance_status');
+                const until = data.find(item => item.key === 'maintenance_until');
+
+                if(status) document.getElementById('maintenanceStatus').value = status.value;
+                if(until) document.getElementById('maintenanceTime').value = until.value;
+            } catch (e) { console.log("Chưa có sheet Settings hoặc lỗi tải."); }
+        }
+    </script>
+</body>
+</html>

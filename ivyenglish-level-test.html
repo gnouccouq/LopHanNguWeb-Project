@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra trình độ - ivyEnglish</title>
+    <meta name="description" content="Tham gia bài kiểm tra trình độ tiếng Anh miễn phí tại ivyEnglish để xác định cấp độ hiện tại của bạn. Bài test bao gồm ngữ pháp, từ vựng và kỹ năng viết, giúp bạn lựa chọn khóa học phù hợp nhất.">
+    <link rel="canonical" href="https://ivyenglish.io.vn/ivyenglish-level-test.html" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://ivyenglish.io.vn/images/favicon.png" sizes="any">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root { 
+            --primary-color: #5b8cff; 
+            --secondary-color: #2ECC71;
+            --text-color: #1e293b; 
+            --bg-body: #f4f7fa; 
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        body { 
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body) !important;
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        header { 
+            position: fixed; top: 0; width: 100%; z-index: 1000; 
+            background: #1e293b; backdrop-filter: blur(10px); 
+            height: 70px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-container { 
+            max-width: 1100px; margin: 0 auto; display: flex; 
+            justify-content: space-between; align-items: center; 
+            height: 100%; padding: 0 20px; 
+        }
+
+        .main-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 40px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .test-container {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        #exam-screen, #result-screen { display: none; }
+
+        .level-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .level-table th, .level-table td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+        .level-table th { background: var(--primary-color); color: white; }
+
+        .btn-action {
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.2);
+            transition: 0.3s;
+        }
+        .btn-action:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(46, 204, 113, 0.3); }
+
+        .cta-nav {
+            background-color: var(--secondary-color);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: var(--border-radius-lg); 
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover { background: white; transform: translateX(5px); }
+        .option.selected { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+        .progress-bar { height: 8px; background: rgba(0,0,0,0.05); border-radius: 10px; margin: 20px 0; }
+        .progress { height: 100%; background: var(--primary-color); width: 0%; border-radius: 10px; transition: 0.3s; }
+        .timer { font-weight: 900; color: #ef4444; font-size: 1.2rem; }
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #334155; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .loader-content { text-align: center; }
+
+        .logo-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-logo {
+            width: 60px;
+            height: auto;
+            z-index: 2;
+        }
+
+        .spinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid var(--p-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeText {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="logo-wrapper">
+                <img src="images/logo.png" alt="Logo" class="loader-logo">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html"><img src="images/logo.png" alt="Logo" style="height: 40px;"></a>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <div id="intro-screen" class="test-container">
+            <h2 style="text-align: center; color: var(--primary-color);">HƯỚNG DẪN KIỂM TRA</h2>
+            <ul style="margin-bottom: 20px;">
+                <li>Bài test gồm 15 câu hỏi (Ngữ pháp, Từ vựng & Đọc hiểu).</li>
+                <li>Câu 15 là bài viết ngắn (Writing).</li>
+                <li>Kết quả sẽ được lưu lại để giáo viên tư vấn lộ trình.</li>
+            </ul>
+
+            <table class="level-table">
+                <thead>
+                    <tr><th>Số câu đúng</th><th>Trình độ</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0 - 5 câu</td><td><strong>A1 (Beginner)</strong></td></tr>
+                    <tr><td>6 - 8 câu</td><td><strong>A2 (Elementary)</strong></td></tr>
+                    <tr><td>9 - 11 câu</td><td><strong>B1 (Intermediate)</strong></td></tr>
+                    <tr><td>12 - 15 câu</td><td><strong>B2 (Upper-Intermediate)</strong></td></tr>
+                </tbody>
+            </table>
+
+            <div style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin-left: auto; margin-right: auto;">
+                <input type="text" id="userName" placeholder="Họ và Tên (*)" required style="padding: 12px; border: 1px solid #ddd; border-radius: 20px;">
+                <input type="tel" id="userPhone" placeholder="Số điện thoại (Zalo)" required style="padding: 12px; border: 1px solid #ddd; border-radius: 20px;"
+                required 
+                            pattern="^0[0-9]{9}$" 
+                            title="Số điện thoại phải bắt đầu bằng số 0 và có tổng cộng 10 chữ số (VD: 0987654321)">
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-action" onclick="startExam()">BẮT ĐẦU LÀM BÀI</button>
+            </div>
+        </div>
+
+        <div id="exam-screen" class="test-container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="timer" id="timer">10:00</div>
+                <div id="question-counter" style="font-weight: bold;">Câu hỏi 1/15</div>
+            </div>
+            <div class="progress-bar"><div class="progress" id="progress"></div></div>
+            
+            <div id="reading-passage" style="display: none; margin-bottom: 20px;"></div>
+            
+            <h3 id="question-text" style="margin-bottom: 20px; line-height: 1.5;"></h3>
+            
+            <div id="options-container"></div>
+
+            <div style="margin-top: 30px; text-align: right;">
+                <button id="next-btn" class="btn-action" style="padding: 10px 30px; font-size: 1rem;" onclick="nextQuestion()">Tiếp theo</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="test-container" style="text-align: center;">
+            <h2 style="color: var(--secondary-color);">Hoàn thành!</h2>
+            <div style="font-size: 4rem; font-weight: 900; margin: 10px 0;"><span id="score-number">0</span>/15</div>
+            <h3 id="suggested-course" style="color: var(--primary-color);">--</h3>
+            <p id="course-desc" style="margin-bottom: 30px; padding: 0 20px;">--</p>
+            <div id="ai-feedback" style="font-style: italic; color: #475569; background: #f8fafc; padding: 15px; border-radius: 10px; margin: 0 20px 20px; border-left: 4px solid var(--primary-color); text-align: left; font-size: 0.95rem; line-height: 1.5;">
+                Đang đợi AI phân tích bài làm...
+            </div>
+            <button class="btn-action" onclick="location.href='index.html'">VỀ TRANG CHỦ</button>
+        </div>
+    </div>
+
+<script>
+    const questions = [
+        { q: "1. Hello! How ___ you?", options: ["A. is", "B. are", "C. am", "D. be"], answer: 1 },
+        { q: "2. She ___ in Spain.", options: ["A. live", "B. lives", "C. is live", "D. living"], answer: 1 },
+        { q: "3. I don’t have ___ apples.", options: ["A. a", "B. some", "C. any", "D. much"], answer: 2 },
+        { q: "4. What time do you usually ___ up?", options: ["A. get", "B. gets", "C. getting", "D. to get"], answer: 0 },
+        { q: "5. Can I ___ you a question?", options: ["A. say", "B. tell", "C. speak", "D. ask"], answer: 3 },
+        { q: "6. We ___ to the zoo last weekend.", options: ["A. go", "B. goes", "C. went", "D. gone"], answer: 2 },
+        { q: "7. This music is too ___. Turn it down!", options: ["A. loudly", "B. loud", "C. loudest", "D. louder"], answer: 1 },
+        { q: "8. I enjoy ___ detective stories.", options: ["A. to read", "B. reading", "C. read", "D. reads"], answer: 1 },
+        { q: "9. If it rains, we ___ stay inside.", options: ["A. will", "B. would", "C. do", "D. did"], answer: 0 },
+        { q: "10. Choose the correct sentence:", options: ["A. I can to swim.", "B. She don't like tea.", "C. They are play football.", "D. He goes to work by bus."], answer: 3 },
+        { q: "11. What does she look like?", options: ["A. She likes reading books.", "B. She's very kind and helpful.", "C. She has short black hair.", "D. She looks at the window."], answer: 2 },
+        { q: "12. Where does Lian work?", options: ["A. In a hospital", "B. In a travel agency", "C. In a zoo", "D. In a school"], answer: 1 },
+        { q: "13. What does Lian like to do in her free time?", options: ["A. Cook and read", "B. Watch sports", "C. Watch wildlife shows and listen to music", "D. Go shopping"], answer: 2 },
+        { q: "14. Why does Lian love her job?", options: ["A. She travels every day", "B. She meets animals", "C. She learns about new places", "D. She doesn't like it"], answer: 2 },
+        { q: "15. Write 3 sentences about your favorite type of TV show, book, or music.", type: "writing" }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let timeLeft = 600; 
+    let timerInterval;
+    let selectedIdx = null;
+    let userWrongAnswers = [];
+
+    function startExam() {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        if (name === "" || phone === "") {
+            alert("Vui lòng nhập Họ tên và Số điện thoại!");
+            return;
+        }
+        document.getElementById('intro-screen').style.display = 'none';
+        document.getElementById('exam-screen').style.display = 'block';
+        startTimer();
+        renderQuestion();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            if (timeLeft <= 0) showResults();
+        }, 1000);
+    }
+
+    function renderQuestion() {
+        const q = questions[currentIdx];
+        selectedIdx = null; 
+
+        document.getElementById('question-counter').innerText = `Câu hỏi ${currentIdx + 1}/${questions.length}`;
+        document.getElementById('question-text').innerText = q.q;
+        document.getElementById('progress').style.width = ((currentIdx + 1) / questions.length) * 100 + '%';
+        
+        const readingPassage = document.getElementById('reading-passage');
+        if (currentIdx >= 11 && currentIdx <= 13) {
+            readingPassage.style.display = 'block';
+            readingPassage.innerHTML = `
+                <div style="background: #f0f7ff; border-left: 4px solid #5b8cff; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin-top:0; color:#5b8cff;"><i class="fas fa-book-open"></i> Đọc đoạn văn sau:</h4>
+                    <p style="font-style: italic; line-height: 1.6; color: #334155; margin: 0;">
+                        "My name is Lian. I live in Malaysia. I work in a travel agency. Every day, I help
+                        people plan their holidays. I love my job because I learn about new places. In
+                        my free time, I watch wildlife shows and listen to pop music."
+                    </p>
+                </div>
+            `;
+        } else {
+            readingPassage.style.display = 'none';
+        }
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        if (q.type === 'writing') {
+            const textarea = document.createElement('textarea');
+            textarea.id = 'writing-task';
+            textarea.placeholder = 'Nhập ít nhất 3 câu...';
+            textarea.style.cssText = "font-family: 'Roboto', Arial, sans-serif !important;width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; min-height: 120px; box-sizing: border-box;";
+            selectedIdx = "writing"; 
+            container.appendChild(textarea);
+            const voiceHTML = `
+            <div class="voice-record-section" style="margin-top: 15px; text-align: center;">
+                <p style="font-style: italic; font-size: 0.9em; color: #666;">
+                    Sau khi viết xong, hãy bấm ghi âm và đọc lại đoạn văn trên để giáo viên sửa phát âm nhé!
+                </p>
+                <button type="button" id="startRecord" class="btn-record" style="background: #e74c3c; color: white; padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer;">
+                    <i class="fas fa-microphone"></i> Bắt đầu ghi âm
+                </button>
+                <button type="button" id="stopRecord" style="display:none; background: #2c3e50; color: white; padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer;">
+                    <i class="fas fa-stop"></i> Dừng & Lưu
+                </button>
+                <div id="recordStatus" style="margin-top: 10px; font-weight: bold; color: #e74c3c;"></div>
+                <audio id="audioPlayback" controls style="display:none; margin: 10px auto;"></audio>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', voiceHTML);
+    
+        selectedIdx = "writing";
+        } else {
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerText = opt;
+                div.onclick = () => {
+                    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                    div.classList.add('selected');
+                    selectedIdx = idx;
+                };
+                container.appendChild(div);
+            });
+        }
+    }
+
+    function nextQuestion() {
+        if (selectedIdx === null) { alert("Vui lòng chọn đáp án!"); return; }
+        
+        const currentQ = questions[currentIdx];
+        if (currentQ.type !== 'writing') {
+            if (selectedIdx === currentQ.answer) {
+                score++;
+            } else {
+                userWrongAnswers.push(`${currentQ.q} (Chọn: ${currentQ.options[selectedIdx]} | Đúng: ${currentQ.options[currentQ.answer]})`);
+            }
+        }
+
+        currentIdx++;
+        if (currentIdx < questions.length) {
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    async function uploadAudioToCloudinary(blob) {
+        const CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/dnt6j6wyo/upload';
+        const CLOUDINARY_UPLOAD_PRESET = 'ivyenglish_upload';
+        
+        const formData = new FormData();
+        formData.append('file', blob);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+        try {
+            const response = await fetch(CLOUDINARY_URL, { method: 'POST', body: formData });
+            const data = await response.json();
+            return data.secure_url || ""; 
+        } catch (error) {
+            console.error("Lỗi Cloudinary:", error);
+            return "";
+        }
+    }
+
+    async function showResults() {
+        clearInterval(timerInterval);
+        document.getElementById('exam-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        
+        const scoreElement = document.getElementById('score-number');
+        const aiFeedbackElement = document.getElementById('ai-feedback');
+        const nameVal = document.getElementById('userName').value;
+        const phoneVal = document.getElementById('userPhone').value;
+        const writingVal = document.getElementById('writing-task') ? document.getElementById('writing-task').value.trim() : "";
+        let writingScore = 0;
+        if (writingVal.length > 0) {
+            writingScore = 1;
+        }
+
+        const finalScore = score + writingScore;
+        if (scoreElement) scoreElement.innerText = finalScore;
+        let level = "", desc = "", customComment = "";
+
+        if (finalScore <= 5) { 
+            level = "A1 - BEGINNER"; 
+            desc = "Bạn đang ở trình độ bắt đầu. Khóa học A1 sẽ giúp bạn xây dựng nền tảng vững chắc.";
+            customComment = "Đừng nản lòng nhé! Tiếng Anh là một hành trình. Bạn nên tập trung vào từ vựng cơ bản và các cấu trúc câu đơn giản trước khi tiến xa hơn.";
+        } else if (finalScore <= 9) { 
+            level = "A2 - ELEMENTARY"; 
+            desc = "Khá tốt! Khóa A2 sẽ giúp bạn giao tiếp tự tin hơn trong đời sống.";
+            customComment = "Bạn đã có nền tảng cơ bản khá ổn. Để bứt phá, bạn cần luyện tập phản xạ giao tiếp và mở rộng vốn từ vựng theo chủ đề hàng ngày.";
+        } else if (finalScore <= 12) { 
+            level = "B1 - INTERMEDIATE"; 
+            desc = "Rất tốt! Bạn có thể sử dụng tiếng Anh linh hoạt trong nhiều tình huống.";
+            customComment = "Khả năng đọc hiểu và ngữ pháp của bạn rất tốt! Giai đoạn này bạn nên tập trung vào việc viết các đoạn văn dài hơn và nghe các bản tin tiếng Anh tốc độ tự nhiên.";
+        } else { 
+            level = "B2 - UPPER INTERMEDIATE"; 
+            desc = "Xuất sắc! Bạn có khả năng sử dụng tiếng Anh chuyên sâu và tự nhiên.";
+            customComment = "Tuyệt vời! Bạn có tư duy ngôn ngữ rất sắc bén. Bạn hoàn toàn có thể chinh phục các chứng chỉ quốc tế như IELTS 6.5+ hoặc làm việc trong môi trường đa quốc gia.";
+        }
+
+        document.getElementById('suggested-course').innerText = level;
+        document.getElementById('course-desc').innerText = desc;
+        if (aiFeedbackElement) {
+            aiFeedbackElement.innerHTML = `<strong>Lời khuyên từ giáo viên:</strong> ${customComment}`;
+        }
+
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+        let finalAudioLink = "";
+        if (window.currentAudioBlob) {
+            try {
+                document.getElementById('recordStatus').innerText = " đang tải file ghi âm...";
+                finalAudioLink = await uploadAudioToCloudinary(window.currentAudioBlob);
+                window.recordedAudioLink = finalAudioLink; 
+            } catch (e) {
+                console.error("Lỗi upload âm thanh:", e);
+            }
+        }
+
+        const payload = {
+            "ID": Date.now().toString(),
+            "ThoiGian": new Date().toLocaleString('vi-VN'),
+            "HoTen": nameVal,
+            "Sdt": phoneVal,
+            "DiemSo": finalScore + "/15",
+            "ChiTietCauSai": `Trắc nghiệm: ${score}/14 - Viết: ${writingScore} \nCâu sai: ${userWrongAnswers.join("\n ")}`,
+            "BaiViet": writingVal,
+            "TrinhDo": level,
+            "LinkGhiAm": window.recordedAudioLink || ""
+        };
+
+        fetch("https://sheetdb.io/api/v1/3abfyh1liwt97?sheet=QuizResults", {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json' 
+            },
+            body: JSON.stringify({ 
+                data: [
+                    {
+                        "ID": Date.now().toString(),
+                        "ThoiGian": new Date().toLocaleString('vi-VN'),
+                        "HoTen": nameVal,
+                        "Sdt": phoneVal,
+                        "DiemSo": finalScore + "/15",
+                        "ChiTietCauSai": `Trắc nghiệm: ${score}/14 - Viết: ${writingScore} \nCâu sai: ${userWrongAnswers.join("\n ")}`,
+                        "BaiViet": writingVal,
+                        "TrinhDo": level,
+                        "LinkGhiAm": window.recordedAudioLink || "" // Đảm bảo dùng đúng biến này
+                    }
+                ] 
+            })
+        })
+        .then(res => res.json())
+        .then(data => console.log("Đã lưu vào Sheet:", data))
+        .catch(err => console.error("Lỗi gửi SheetDB:", err));
+    }
+
+    let mediaRecorder;
+    let audioChunks = [];
+
+    document.addEventListener('click', async function(e) {
+        if (e.target && e.target.id === 'startRecord') {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/mpeg' });
+                    window.currentAudioBlob = audioBlob; 
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    document.getElementById('audioPlayback').src = audioUrl;
+                    document.getElementById('audioPlayback').style.display = 'block';
+                };
+
+                mediaRecorder.start();
+                document.getElementById('startRecord').style.display = 'none';
+                document.getElementById('stopRecord').style.display = 'inline-block';
+                document.getElementById('recordStatus').innerText = "🔴 Đang ghi âm... (Hãy đọc đoạn văn của bạn)";
+            } catch (err) {
+                alert("Bạn cần cho phép truy cập Microphone để sử dụng tính năng này!");
+            }
+        }
+
+        if (e.target && e.target.id === 'stopRecord') {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                document.getElementById('stopRecord').style.display = 'none';
+                document.getElementById('startRecord').style.display = 'inline-block';
+                document.getElementById('startRecord').innerHTML = '<i class="fas fa-redo"></i> Ghi âm lại';
+                document.getElementById('recordStatus').innerText = "✅ Đã ghi xong!";
+            }
+        }
+    });
+</script>
+
+<script>
+    async function includeHTML() {
+            const components = [
+            { id: 'header-placeholder', file: 'header.html' },
+            { id: 'footer-placeholder', file: 'footer.html' }
+        ];
+
+        for (const comp of components) {
+            const element = document.getElementById(comp.id);
+            if (element) {
+                try {
+                    const response = await fetch(comp.file);
+                    if (response.ok) {
+                        element.innerHTML = await response.text();
+                    }
+                } catch (err) {
+                    console.error("Lỗi khi tải file: " + comp.file, err);
+                }
+            }
+        }
+
+        setTimeout(() => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                setTimeout(() => preloader.style.display = 'none', 500);
+            }
+        }, 600);
+
+    }
+    document.addEventListener("DOMContentLoaded", includeHTML);
+</script>
+
+
+
+</body>
+</html>

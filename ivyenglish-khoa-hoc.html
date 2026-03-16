@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="SIO0aKLY9cZk8-k09UBuQ6r3zaNIMu_pswgELE3FVWw" />
+    <title>ivyEnglish - Khoá Học</title>
+    <meta name="description" content="Khám phá các khoá học tiếng Anh đa dạng tại ivyEnglish, bao gồm khoá học online và offline, khoá học 1-1, và lịch học linh hoạt. Đăng ký ngay để nâng cao kỹ năng tiếng Anh của bạn!">
+    <link rel="canonical" href="https://ivyenglish.io.vn/ivyenglish-khoa-hoc.html" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" /> 
+    <link rel="icon" href="https://ivyenglish.io.vn/images/favicon.png" sizes="any">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --p-blue: #1a237e;
+            --s-gold: #c5a059;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+        }
+
+        body { background-color: #f4f7fa; color: var(--text-dark); }
+
+        #hero-new {
+            background: linear-gradient(135deg, var(--p-blue) 0%, #2a3eb1 100%);
+            padding: 160px 0 100px;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .section-header-new { text-align: center; margin-bottom: 60px; }
+        .section-header-new h2 { font-size: 36px; font-weight: 900; color: var(--p-blue); text-transform: uppercase; position: relative; }
+        .section-header-new h2::after { content: ''; display: block; width: 80px; height: 5px; background: var(--s-gold); margin: 15px auto; border-radius: 10px; }
+        
+        /* Cấu trúc danh sách dọc mới */
+        .course-wrapper {
+            display: flex; 
+            flex-direction: column;
+            gap: 60px; /* Khoảng cách giữa các card */
+            padding: 20px 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Card nằm ngang chuyên nghiệp */
+        .course-card-premium {
+            display: flex;
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            width: 100%;
+            min-height: 450px;
+            flex-direction: row; /* Mặc định ảnh trái - chữ phải */
+        }
+
+        /* Hiệu ứng xen kẽ: Card chẵn sẽ đảo ngược (Chữ trái - ảnh phải) */
+        .course-wrapper .course-card-premium:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .course-card-premium:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        /* Phần ảnh của card */
+        .course-card-image {
+            flex: 1;
+            position: relative;
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        .course-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .course-card-premium:hover .course-card-image img {
+            transform: scale(1.1);
+        }
+
+        /* Phần nội dung của card */
+        .course-card-info {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge { color: white; padding: 6px 18px; border-radius: 50px; display: inline-block; font-size: 0.75rem; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; }
+        .price { font-size: 32px; font-weight: 900; color: var(--s-gold); margin: 15px 0; }
+        .course-card-info ul { text-align: left; list-style: none; padding: 0; margin-bottom: 25px; }
+        .course-card-info ul li { margin-bottom: 10px; font-size: 0.95rem; display: flex; align-items: flex-start; }
+        .course-card-info ul li i { color: var(--s-gold); margin-right: 12px; margin-top: 4px; }
+
+        .btn-premium {
+            background: var(--s-gold); color: white; padding: 14px 35px; border-radius: 50px; 
+            font-weight: 700; display: inline-block; text-decoration: none; transition: 0.3s;
+            border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            text-align: center; width: fit-content;
+        }
+        .btn-premium:hover { background: var(--p-blue); color: white; }
+
+        #placement-test-new {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            margin-top: -50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsive cho Mobile & Tablet nhỏ */
+        @media (max-width: 992px) {
+            .course-card-premium, 
+            .course-wrapper .course-card-premium:nth-child(even) {
+                flex-direction: column;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .course-card-image {
+                min-height: 250px;
+            }
+            .course-card-info {
+                padding: 30px 20px;
+            }
+            .btn-premium {
+                width: 100%;
+            }
+            #placement-test-new { flex-direction: column; text-align: center; gap: 20px; padding: 30px; }
+        }
+
+        .contact-wrapper {
+            background: white; 
+            border-radius: 30px; 
+            display: flex; 
+            overflow: hidden; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .contact-info-column { flex: 1; background: var(--p-blue); color: white; padding: 60px; }
+        .contact-form-column { flex: 1.5; padding: 60px; }
+
+        @media (max-width: 768px) {
+            .contact-wrapper { flex-direction: column; }
+            .contact-info-column, .contact-form-column { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="logo-wrapper">
+                <img src="images/logo.png" alt="Logo" class="loader-logo">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="header-placeholder"></div>
+
+    <section data-aos="fade-up" id="hero-new">
+        <div class="container">
+            <h2 style="color:var(--s-gold); text-align: center; margin-bottom: 40px;">Tất cả Khóa Học</h2>
+        </div>
+    </section>
+
+    <br><br>
+
+    <section data-aos="fade-up" class="container" style="position: relative; z-index: 10;">
+        <div id="placement-test-new" data-aos="zoom-in">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="width: 60px; height: 60px; background: #fff4e5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-book" style="color: var(--s-gold); font-size: 24px;"></i>
+                </div>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--p-blue); margin-bottom: 5px;">Giới thiệu về khoá học</h3>
+                    <p style="margin: 0; font-size: 0.95rem;">Xem ngay bộ giáo trình được sử dụng trong các khoá học.</p>
+                </div>
+            </div>
+            <a href="ivyenglish-gioi-thieu-khoa-hoc.html" class="btn-premium" style="background: var(--p-blue);">Xem chi tiết</a>
+        </div>
+    </section>
+
+    <br><br>
+
+    <section data-aos="fade-up" class="container" style="position: relative; z-index: 10;">
+        <div id="placement-test-new" data-aos="zoom-in">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="width: 60px; height: 60px; background: #fff4e5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-calendar-alt" style="color: var(--s-gold); font-size: 24px;"></i>
+                </div>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--p-blue); margin-bottom: 5px;">Xem lịch học và khai giảng</h3>
+                    <p style="margin: 0; font-size: 0.95rem;">Xem lịch học và khai giảng các khóa học tại ivyEnglish.</p>
+                </div>
+            </div>
+            <a href="ivyenglish-schedule.html" class="btn-premium" style="background: var(--p-blue);">Xem chi tiết</a>
+        </div>
+    </section>
+
+    <br><br>
+
+    <section data-aos="fade-up" id="courses-onl-off" class="section-padding" style="background: #fdfdfd; padding: 100px 0;">
+        <div class="container">
+            <div class="section-header-new">
+                <h2>Khóa Học Online - Offline (Tại lớp)</h2>
+            </div>
+            
+            <div class="course-wrapper">
+                <div class="course-card-premium" data-aos="fade-up">
+                    <div class="course-card-image">
+                        <img src="images/sach-life-a1-students-book-2nd-edition-vietnam-edition-sach-gi-y-gay-xo-n.jpg" alt="Khóa A1 Beginner">
+                    </div>
+                    <div class="course-card-info">
+                        <div class="badge" style="background: var(--p-blue);">MẤT GỐC</div>
+                        <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A1 (Beginner)</h3>
+                        <div class="price">600.000đ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+                        
+                        <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                            <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người mới bắt đầu, sợ nói tiếng Anh</p>
+                            <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                            <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> 12 Unit kiến thức</p>
+                        </div>
+
+                        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                            Xây dựng nền tảng từ số 0. Tập trung chuẩn hóa phát âm 44 âm IPA và các mẫu câu giao tiếp cơ bản nhất.
+                        </p>
+
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Chuẩn hóa 44 âm IPA chuẩn quốc tế</li>
+                            <li><i class="fas fa-check-circle"></i> Xây dựng vốn từ vựng căn bản nhất</li>
+                            <li><i class="fas fa-check-circle"></i> Lấy lại nền tảng ngữ pháp cốt lõi</li>
+                            <li><i class="fas fa-check-circle"></i> Giao tiếp các tình huống đời thường</li>
+                        </ul>
+
+                        <a href="ivyenglish-life-a1.html" class="btn-premium">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="course-card-premium" data-aos="fade-up">
+                    <div class="course-card-image">
+                        <img src="images/sach-life-a1-a2-students-book-2nd-edition-vietnam-edition-sach-gi-y.jpg" alt="Khóa A1-A2 Elementary">
+                    </div>
+                    <div class="course-card-info">
+                        <div class="badge" style="background: var(--s-gold);">SƠ CẤP</div>
+                        <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A1-A2 (Elementary)</h3>
+                        <div class="price">600.000đ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                        <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                            <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người đã có nền tảng nhưng nói chậm</p>
+                            <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                            <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> 12 Unit nâng cao</p>
+                        </div>
+
+                        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                            Nâng cấp từ vựng và ngữ pháp. Học cách nối câu, tăng tốc độ phản xạ và nghe hiểu hội thoại thông thường.
+                        </p>
+
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Nâng cấp vốn từ vựng & ngữ pháp</li>
+                            <li><i class="fas fa-check-circle"></i> Luyện kỹ năng nối câu và diễn đạt ý</li>
+                            <li><i class="fas fa-check-circle"></i> Tăng tốc độ phản xạ nghe - nói</li>
+                            <li><i class="fas fa-check-circle"></i> Nghe hiểu các hội thoại thông thường</li>
+                        </ul>
+
+                        <a href="ivyenglish-life-a1-a2.html" class="btn-premium">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="course-card-premium" data-aos="fade-up">
+                    <div class="course-card-image">
+                        <img src="images/sach-life-a2-b1-students-book-2nd-edition-vietnam-edition-sach-gi-y-714x1024.jpg" alt="Khóa A2-B1 Pre-Intermediate">
+                    </div>
+                    <div class="course-card-info">
+                        <div class="badge" style="background: #10b981;">TRUNG CẤP</div>
+                        <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A2-B1 (Pre-Intermediate)</h3>
+                        <div class="price">600.000đ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                        <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                            <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người muốn giao tiếp đi làm, du lịch</p>
+                            <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                            <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> Thực hành tình huống</p>
+                        </div>
+
+                        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                            Luyện tư duy tiếng Anh trực tiếp. Tập trung kỹ năng thuyết trình, tranh luận và xử lý tình huống thực tế.
+                        </p>
+
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Luyện tư duy tiếng Anh trực tiếp</li>
+                            <li><i class="fas fa-check-circle"></i> Kỹ năng thuyết trình & tranh luận</li>
+                            <li><i class="fas fa-check-circle"></i> Xử lý tình huống thực tế linh hoạt</li>
+                            <li><i class="fas fa-check-circle"></i> Giao tiếp trôi chảy khi đi làm, du lịch</li>
+                        </ul>
+
+                        <a href="ivyenglish-life-a2-b1.html" class="btn-premium">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="course-card-premium" data-aos="fade-up">
+                    <div class="course-card-image">
+                        <img src="images/sach-life-pre-intermediate-b1-students-book-1st-edition-british-english-.jpg" alt="Khóa B1-B2 Intermediate">
+                    </div>
+                    <div class="course-card-info">
+                        <div class="badge" style="background: #8b5cf6;">CAO CẤP</div>
+                        <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa B1-B2 (Intermediate)</h3>
+                        <div class="price">600.000đ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                        <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                            <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Đàm phán, làm việc quốc tế</p>
+                            <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                            <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> Tiếng Anh chuyên nghiệp</p>
+                        </div>
+
+                        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                            Sử dụng từ vựng học thuật và thành ngữ để nói chuyện tự nhiên như người bản xứ. Giao tiếp chuyên nghiệp.
+                        </p>
+
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Hoàn thiện giao tiếp chuyên nghiệp</li>
+                            <li><i class="fas fa-check-circle"></i> Sử dụng từ vựng học thuật & thành ngữ</li>
+                            <li><i class="fas fa-check-circle"></i> Nói chuyện tự nhiên như người bản xứ</li>
+                            <li><i class="fas fa-check-circle"></i> Kỹ năng đàm phán môi trường quốc tế</li>
+                        </ul>
+
+                        <a href="ivyenglish-life-b1.html" class="btn-premium">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section data-aos="fade-up" id="courses-1-1" class="section-padding">
+        <div class="container">
+            <div class="section-header-new">
+                <h2>Khóa Học 1 Kèm 1</h2>
+            </div>
+            <div class="course-wrapper">
+                <div class="course-card-premium" data-aos="fade-up">
+                    <div class="course-card-image">
+                        <img src="images/sach-life-a1-students-book-2nd-edition-vietnam-edition-sach-gi-y-gay-xo-n.jpg" alt="Khóa A1 Beginner">
+                    </div>
+                        <div class="course-card-info">
+                            <div class="badge" style="background: var(--p-blue);">MẤT GỐC</div>
+                            <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A1 (Beginner)</h3>
+                            <div class="price">Liên Hệ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+                            
+                            <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                                <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người mới bắt đầu, sợ nói tiếng Anh</p>
+                                <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                                <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> 12 Unit kiến thức</p>
+                            </div>
+
+                            <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                                Xây dựng nền tảng từ số 0. Tập trung chuẩn hóa phát âm 44 âm IPA và các mẫu câu giao tiếp cơ bản nhất.
+                            </p>
+
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Chuẩn hóa 44 âm IPA chuẩn quốc tế</li>
+                                <li><i class="fas fa-check-circle"></i> Xây dựng vốn từ vựng căn bản nhất</li>
+                                <li><i class="fas fa-check-circle"></i> Lấy lại nền tảng ngữ pháp cốt lõi</li>
+                                <li><i class="fas fa-check-circle"></i> Giao tiếp các tình huống đời thường</li>
+                            </ul>
+
+                            <a href="ivyenglish-life-a1.html" class="btn-premium">Xem chi tiết</a>
+                        </div>
+                    </div>
+
+                    <div class="course-card-premium" data-aos="fade-up">
+                        <div class="course-card-image">
+                            <img src="images/sach-life-a1-a2-students-book-2nd-edition-vietnam-edition-sach-gi-y.jpg" alt="Khóa A1-A2 Elementary">
+                        </div>
+                        <div class="course-card-info">
+                            <div class="badge" style="background: var(--s-gold);">SƠ CẤP</div>
+                            <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A1-A2 (Elementary)</h3>
+                            <div class="price">Liên Hệ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                            <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                                <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người đã có nền tảng nhưng nói chậm</p>
+                                <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                                <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> 12 Unit nâng cao</p>
+                            </div>
+
+                            <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                                Nâng cấp từ vựng và ngữ pháp. Học cách nối câu, tăng tốc độ phản xạ và nghe hiểu hội thoại thông thường.
+                            </p>
+
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Nâng cấp vốn từ vựng & ngữ pháp</li>
+                                <li><i class="fas fa-check-circle"></i> Luyện kỹ năng nối câu và diễn đạt ý</li>
+                                <li><i class="fas fa-check-circle"></i> Tăng tốc độ phản xạ nghe - nói</li>
+                                <li><i class="fas fa-check-circle"></i> Nghe hiểu các hội thoại thông thường</li>
+                            </ul>
+
+                            <a href="ivyenglish-life-a1-a2.html" class="btn-premium">Xem chi tiết</a>
+                        </div>
+                    </div>
+
+                    <div class="course-card-premium" data-aos="fade-up">
+                        <div class="course-card-image">
+                            <img src="images/sach-life-a2-b1-students-book-2nd-edition-vietnam-edition-sach-gi-y-714x1024.jpg" alt="Khóa A2-B1 Pre-Intermediate">
+                        </div>
+                        <div class="course-card-info">
+                            <div class="badge" style="background: #10b981;">TRUNG CẤP</div>
+                            <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa A2-B1 (Pre-Intermediate)</h3>
+                            <div class="price">Liên Hệ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                            <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                                <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Người muốn giao tiếp đi làm, du lịch</p>
+                                <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                                <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> Thực hành tình huống</p>
+                            </div>
+
+                            <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                                Luyện tư duy tiếng Anh trực tiếp. Tập trung kỹ năng thuyết trình, tranh luận và xử lý tình huống thực tế.
+                            </p>
+
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Luyện tư duy tiếng Anh trực tiếp</li>
+                                <li><i class="fas fa-check-circle"></i> Kỹ năng thuyết trình & tranh luận</li>
+                                <li><i class="fas fa-check-circle"></i> Xử lý tình huống thực tế linh hoạt</li>
+                                <li><i class="fas fa-check-circle"></i> Giao tiếp trôi chảy khi đi làm, du lịch</li>
+                            </ul>
+
+                            <a href="ivyenglish-life-a2-b1.html" class="btn-premium">Xem chi tiết</a>
+                        </div>
+                    </div>
+
+                    <div class="course-card-premium" data-aos="fade-up">
+                        <div class="course-card-image">
+                            <img src="images/sach-life-pre-intermediate-b1-students-book-1st-edition-british-english-.jpg" alt="Khóa B1-B2 Intermediate">
+                        </div>
+                        <div class="course-card-info">
+                            <div class="badge" style="background: #8b5cf6;">CAO CẤP</div>
+                            <h3 style="font-size: 26px; color: var(--p-blue); margin-bottom: 10px;">Khóa B1-B2 (Intermediate)</h3>
+                            <div class="price">Liên Hệ <small style="font-size: 14px; color: #94a3b8;">/ tháng</small></div>
+
+                            <div class="course-meta" style="font-size: 0.85rem; color: #475569; margin-bottom: 20px;">
+                                <p style="margin-bottom: 5px;"><i class="fas fa-user-graduate"></i> <b>Đối tượng:</b> Đàm phán, làm việc quốc tế</p>
+                                <p style="margin-bottom: 5px;"><i class="fas fa-clock"></i> <b>Thời gian:</b> 12 tuần - 2 buổi/tuần</p>
+                                <p><i class="fas fa-layer-group"></i> <b>Quy mô:</b> Tiếng Anh chuyên nghiệp</p>
+                            </div>
+
+                            <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+                                Sử dụng từ vựng học thuật và thành ngữ để nói chuyện tự nhiên như người bản xứ. Giao tiếp chuyên nghiệp.
+                            </p>
+
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Hoàn thiện giao tiếp chuyên nghiệp</li>
+                                <li><i class="fas fa-check-circle"></i> Sử dụng từ vựng học thuật & thành ngữ</li>
+                                <li><i class="fas fa-check-circle"></i> Nói chuyện tự nhiên như người bản xứ</li>
+                                <li><i class="fas fa-check-circle"></i> Kỹ năng đàm phán môi trường quốc tế</li>
+                            </ul>
+
+                            <a href="ivyenglish-life-b1.html" class="btn-premium">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <section data-aos="fade-up" id="contact" class="section-padding" style="background: #f8fafc;">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info-column" data-aos="fade-right">
+                    <h2 style="font-size: 32px; font-weight: 900; margin-bottom: 30px; color: white;">Bạn đã sẵn sàng bứt phá tiếng Anh?</h2>
+                    <p style="margin-bottom: 40px; opacity: 0.9; color: white;">Để lại thông tin, đội ngũ tư vấn của ivyEnglish sẽ liên hệ hỗ trợ bạn chọn lộ trình học phù hợp nhất trong vòng 24h.</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 25px; color: white;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-phone-alt" style="color: var(--s-gold);"></i>
+                            </div>
+                            <span>0969 730 433</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-envelope" style="color: var(--s-gold);"></i>
+                            </div>
+                            <span>trunglv.997@gmail.com</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--s-gold);"></i>
+                            </div>
+                            <span>2B, Đường 222, xã Hoà Phú, Củ Chi, TP. HCM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-column" data-aos="fade-left" style="background: white;">
+                    <form id="course-registration-form">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 700;">Họ và tên của bạn</label>
+                            <input type="text" name="Họ & Tên" placeholder="Nhập họ và tên (*)" required style="width: 100%; padding: 12px 20px; border: 1px solid #e2e8f0; border-radius: 15px; outline: none;">
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 700;">Địa chỉ Email</label>
+                            <input type="email" name="Email" placeholder="Email của bạn (*)" required style="width: 100%; padding: 12px 20px; border: 1px solid #e2e8f0; border-radius: 15px; outline: none;">
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 700;">Số điện thoại (Zalo)</label>
+                            <input type="tel" name="Số Điện Thoại" placeholder="Số điện thoại của bạn (*)" required pattern="^0[0-9]{9}$" title="Số điện thoại phải bắt đầu bằng số 0 và có 10 chữ số" style="width: 100%; padding: 12px 20px; border: 1px solid #e2e8f0; border-radius: 15px; outline: none;">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 700;">Hình thức học</label>
+                                <select name="Hình Thức Học" required style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 15px; outline: none; background: white;">
+                                    <option value="">Chọn...</option>
+                                    <option value="Học ONLINE">Học ONLINE</option>
+                                    <option value="Học OFFLINE">Học OFFLINE</option>
+                                    <option value="Học 1-1">Học 1-1</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 700;">Khóa học quan tâm</label>
+                                <select name="Khóa Học Quan Tâm" required style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 15px; outline: none; background: white;">
+                                    <option value="">Chọn Khóa Học Bạn Quan Tâm (*)</option>
+                                    <option value="Khóa A1 (Beginner - Căn bản)">Khóa A1 (Beginner - Căn bản)</option>
+                                    <option value="Khóa A1-A2 (Elementary - Sơ cấp)">Khóa A1-A2 (Elementary - Sơ cấp)</option>
+                                    <option value="Khóa A2-B1 (Pre-Intermediate - Trung cấp)">Khóa A2-B1 (Pre-Intermediate - Trung cấp)</option>
+                                    <option value="Khóa B1-B2 (Upper-Intermediate - Trung-Cao cấp)">Khóa B1-B2 (Upper-Intermediate - Trung-Cao cấp)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: flex; gap: 10px; font-size: 0.85rem; line-height: 1.5; color: #64748b; cursor: pointer;">
+                                <input type="checkbox" name="Đồng ý Chính sách" required style="margin-top: 3px;">
+                                <label for="privacy-check" style="color: #686a6d;">
+                                    Bằng việc đăng ký thông tin, bạn xác nhận đã đọc và đồng ý với 
+                                    <a href="ivyenglish-chinh-sach-bao-mat.html" target="_blank">Chính sách bảo mật</a> và 
+                                    <a href="ivyenglish-dieu-khoan-su-dung.html" target="_blank">Điều khoản sử dụng</a> của chúng tôi. Cho phép ivyEnglish sử dụng thông tin mà bạn đã cung cấp nhằm mục đích tư vấn, tiếp thị sản phẩm và nghiên cứu thị trường.
+                                    <span style="color: red;">*</span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-premium" id="send-button" style="width: 100%; border-radius: 15px; padding: 15px;">GỬI THÔNG TIN ĐĂNG KÝ</button>
+                        <p style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">Cam kết bảo mật thông tin khách hàng 100%</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="success-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; padding: 40px; border-radius: 20px; text-align: center; max-width: 400px; position: relative;">
+            <i class="fas fa-check-circle" style="font-size: 60px; color: #2ecc71; margin-bottom: 20px;"></i>
+            <h3 style="color: var(--p-blue);">Gửi Thành Công!</h3>
+            <p>Cảm ơn bạn đã quan tâm. ivyEnglish sẽ gọi cho bạn sớm nhất nhé!</p>
+            <button id="close-popup" style="margin-top: 20px; padding: 10px 30px; border-radius: 50px; border: none; background: var(--s-gold); color: white; cursor: pointer;">Đóng</button>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <div class="floating-contact">
+        <a href="#" class="float-btn scroll-to-top" title="Lên đầu trang"><i class="fas fa-arrow-up"></i></a>
+        <a href="tel:0969730433" class="float-btn hotline" title="Hotline"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://zalo.me/0969730433" target="_blank" class="float-btn zalo" title="Chat Zalo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo"></a>
+        <a href="https://www.facebook.com/profile.php?id=61576482823082" target="_blank" class="float-btn facebook-messenger" title="Nhắn tin Messenger"><i class="fab fa-facebook-messenger"></i></a>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Include Header/Footer
+        async function includeHTML() {
+            const components = [
+                { id: 'header-placeholder', file: 'header.html' },
+                { id: 'footer-placeholder', file: 'footer.html' }
+            ];
+            for (const comp of components) {
+                const element = document.getElementById(comp.id);
+                if (element) {
+                    try {
+                        const response = await fetch(comp.file);
+                        if (response.ok) {
+                            element.innerHTML = await response.text();
+                            if (comp.id === 'header-placeholder') initMobileMenu();
+                        }
+                    } catch (error) { console.error("Error loading component:", error); }
+                }
+            }
+            document.getElementById('preloader').style.display = 'none';
+        }
+
+        function initMobileMenu() {
+            const menuToggle = document.querySelector('.menu-toggle i');
+            const nav = document.querySelector('nav');
+            if(menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('nav-open');
+                    menuToggle.classList.toggle('fa-bars');
+                    menuToggle.classList.toggle('fa-times');
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('course-registration-form');
+        const submitButton = document.getElementById('send-button');
+        const successPopup = document.getElementById('success-popup');
+        
+        const closeBtns = document.querySelectorAll('.close-btn, #close-popup');
+
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                successPopup.style.display = 'none';
+            });
+        });
+        window.addEventListener('click', function(event) {
+            if (event.target === successPopup) {
+                successPopup.style.display = 'none';
+            }
+        });
+
+        // --- 2. CODE GỬI DỮ LIỆU ĐI 2 NƠI (FORMSPREE & SHEETDB) ---
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                submitButton.disabled = true;
+                submitButton.textContent = 'ĐANG GỬI...';
+
+                const formData = new FormData(form);
+                const randomID = Math.floor(Math.random() * 1000000000);
+                const currentTime = new Date().toLocaleString('vi-VN');
+                
+                const data = Object.fromEntries(formData.entries());
+
+                data["ID"] = randomID; 
+                data["Thời Gian"] = currentTime;
+
+                if (data["Số Điện Thoại"]) {
+                    data["Số Điện Thoại"] = "'" + data["Số Điện Thoại"];
+                }
+
+                try {
+                    const promiseFormspree = fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    const promiseSheetDB = fetch("https://sheetdb.io/api/v1/3abfyh1liwt97", {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data: [data] }) 
+                    });
+
+                    await Promise.all([promiseFormspree, promiseSheetDB]);
+                    successPopup.style.display = 'flex';
+                    form.reset();
+                } catch (error) {
+                    alert('Có lỗi xảy ra, vui lòng thử lại!');
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'GỬI THÔNG TIN TƯ VẤN';
+                }
+            });
+        }
+        
+        });
+        includeHTML();
+    </script>
+    <script src="js/menu-scrolltop.js"></script>
+    <script src="js/daily-word.js"></script>
+</body>
+</html>
